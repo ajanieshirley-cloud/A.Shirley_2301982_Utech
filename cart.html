@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cart — EliteFootyCards</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header>
+  <nav aria-label="Main navigation">
+    <h2>EliteFootyCards</h2>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="about.html">About</a>
+      <a href="login.html">Login</a>
+    </div>
+  </nav>
+</header>
+
+<main class="container">
+  <h1>Your Cart</h1>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Shopping Cart Items</caption>
+      <thead>
+        <tr>
+          <th scope="col">Item</th>
+          <th scope="col">Price</th>
+          <th scope="col">Qty</th>
+          <th scope="col">Subtotal</th>
+        </tr>
+      </thead>
+      <tbody id="cart-items">
+        <!-- Cart items will be loaded dynamically -->
+      </tbody>
+    </table>
+  </div>
+
+  <div id="cart-totals" class="summary" style="margin-top: 16px;">
+    <!-- Totals will be calculated dynamically -->
+  </div>
+
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
+    <div>
+      <button id="clear-cart" style="background:#ef4444; color:white; padding:10px 14px; border-radius:8px; border:none;">Clear All</button>
+    </div>
+
+    <div>
+      <a href="checkout.html" style="text-decoration:none;"><button style="background:var(--accent); color:white; padding:10px 16px; border-radius:8px; border:none;">Check Out</button></a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>© 2025 EliteFootyCards.</p>
+</footer>
+
+<script src="js/cart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    loadCartItems();
+    
+    // Clear cart button
+    document.getElementById('clear-cart').addEventListener('click', function() {
+        if (confirm('Are you sure you want to clear your cart?')) {
+            localStorage.removeItem('cart');
+            loadCartItems();
+        }
+    });
+    
+    function loadCartItems() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const cartItems = document.getElementById('cart-items');
+        const cartTotals = document.getElementById('cart-totals');
+        
+        if (cart.length === 0) {
+            cartItems.innerHTML = '<tr><td colspan="4" style="text-align:center;">Your cart is empty</td></tr>';
+            cartTotals.innerHTML = '<strong>Total: $0.00</strong>';
+            return;
+        }
+        
+        let html = '';
+        let subtotal = 0;
+        
+        cart.forEach(item => {
+            const itemSubtotal = item.price * item.quantity;
+            subtotal += itemSubtotal;
+            
+            html += `
+                <tr>
+                    <td>${item.name}</td>
+                    <td>$${item.price.toFixed(2)}</td>
+                    <td>${item.quantity}</td>
+                    <td>$${itemSubtotal.toFixed(2)}</td>
+                </tr>
+            `;
+        });
+        
+        const tax = subtotal * 0.15;
+        const total = subtotal + tax;
+        
+        cartItems.innerHTML = html;
+        cartTotals.innerHTML = `
+            Subtotal: $${subtotal.toFixed(2)}<br>
+            Tax (15%): $${tax.toFixed(2)}<br>
+            <strong>Total: $${total.toFixed(2)}</strong>
+        `;
+    }
+});
+</script>
+</body>
+</html>

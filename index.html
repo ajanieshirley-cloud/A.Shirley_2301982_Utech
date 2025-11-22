@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EliteFootyCards — Home</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header>
+  <nav aria-label="Main navigation">
+    <h2>EliteFootyCards</h2>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="about.html">About</a>
+      <a href="login.html">Login</a>
+      <a href="cart.html">Cart <span id="cart-count"></span></a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-heading">
+    <h1 id="hero-heading">Collect the Card. Cherish the Legends.</h1>
+    <p>Discover featured football cards — rare finds, rising stars, and limited editions. Fast shipping across the Caribbean.</p>
+    <div style="margin-top:8px;">
+      <a href="products.html" style="background:var(--secondary); color:#092046; padding:10px 16px; border-radius:8px; text-decoration:none; font-weight:700;">View All Cards</a>
+    </div>
+  </section>
+
+  <div class="container">
+    <h2 style="margin-bottom:14px;">Featured Cards</h2>
+
+    <section class="grid" aria-labelledby="featured-cards">
+      <!-- 3 featured cards -->
+      <article class="card">
+        <img src="images/messi.jpg" alt="Lionel Messi Rare Football Card">
+        <h3>Lionel Messi • Rare Card</h3>
+        <p class="price">$2499.00</p>
+        <button class="add-to-cart">Add to Cart</button>
+      </article>
+
+      <article class="card">
+        <img src="images/ronaldo.jpg" alt="Cristiano Ronaldo Gold Edition Football Card">
+        <h3>Cristiano Ronaldo • Gold Edition</h3>
+        <p class="price">$2100.00</p>
+        <button class="add-to-cart">Add to Cart</button>
+      </article>
+
+      <article class="card">
+        <img src="images/yamal.jpg" alt="Lamine Yamal Rising Star Rookie Football Card">
+        <h3>Lamine Yamal • Rising Star Rookie</h3>
+        <p class="price">$1550.00</p>
+        <button class="add-to-cart">Add to Cart</button>
+      </article>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p>© 2025 EliteFootyCards — All rights reserved.</p>
+</footer>
+
+<script>
+// Cart functionality
+document.addEventListener('DOMContentLoaded', function() {
+    // Get all "Add to Cart" buttons
+    const addToCartButtons = document.querySelectorAll('.card button');
+    
+    addToCartButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Get product details from the card
+            const card = this.closest('.card');
+            const productName = card.querySelector('h3').textContent;
+            const priceText = card.querySelector('.price').textContent;
+            const price = parseFloat(priceText.replace('$', '').replace(',', ''));
+            
+            // Add to cart
+            addToCart(productName, price);
+            
+            // Show confirmation
+            alert(`${productName} added to cart!`);
+        });
+    });
+    
+    function addToCart(name, price) {
+        // Get existing cart from localStorage or create empty array
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        
+        // Check if item already exists in cart
+        const existingItem = cart.find(item => item.name === name);
+        
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            // Add new item to cart
+            cart.push({
+                name: name,
+                price: price,
+                quantity: 1
+            });
+        }
+        
+        // Save back to localStorage
+        localStorage.setItem('cart', JSON.stringify(cart));
+        
+        // Update cart count in navigation
+        updateCartCount();
+    }
+    
+    function updateCartCount() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+        
+        // Update cart count display 
+        const cartCount = document.getElementById('cart-count');
+        if (cartCount) {
+            cartCount.textContent = `(${totalItems})`;
+        }
+    }
+    
+    // Initialize cart count on page load
+    updateCartCount();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Products — EliteFootyCards</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header>
+  <nav aria-label="Main navigation">
+    <h2>EliteFootyCards</h2>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="about.html">About</a>
+      <a href="login.html">Login</a>
+      <a href="cart.html">Cart <span id="cart-count"></span></a>
+    </div>
+  </nav>
+</header>
+
+<main class="container">
+  <h1 style="margin-bottom:12px;">All Football Cards</h1>
+
+  <!-- Filters -->
+  <div style="display:flex; gap:22px; align-items:flex-start;">
+    <aside style="width:220px;">
+      <div style="background:white; padding:12px; border-radius:10px;">
+        <h4 style="margin-bottom:8px;">Filters</h4>
+        <p style="color:var(--muted); margin-bottom:8px;">Filter by category:</p>
+        <label style="display:block; margin-bottom:6px;">
+          <input type="checkbox" name="filter" value="rare"> Rare
+        </label>
+        <label style="display:block; margin-bottom:6px;">
+          <input type="checkbox" name="filter" value="rookie"> Rookie
+        </label>
+        <label style="display:block; margin-bottom:6px;">
+          <input type="checkbox" name="filter" value="autographed"> Gold
+        </label>
+      </div>
+    </aside>
+
+    <section style="flex:1;" aria-labelledby="products-heading">
+      <h2 id="products-heading" class="sr-only">Football Cards Collection</h2>
+      <div class="grid">
+        <!-- 12 product cards -->
+        <article class="card">
+          <img src="images/messi.jpg" alt="Lionel Messi Rare Football Card">
+          <h3>Lionel Messi • Rare Card</h3>
+          <p class="price">$2499.00</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </article>
+
+        <article class="card">
+          <img src="images/ronaldo.jpg" alt="Cristiano Ronaldo Gold Edition Football Card">
+          <h3>Cristiano Ronaldo • Gold Edition</h3>
+          <p class="price">$2100.00</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </article>
+
+        <article class="card">
+          <img src="images/mbappe.jpg" alt="Kylian Mbappé Rookie Football Card">
+          <h3>Kylian Mbappé • Rookie</h3>
+          <p class="price">$1250.00</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </article>
+
+        <article class="card">
+          <img src="images/kane.jpeg" alt="Harry Kane Elite Football Card">
+          <h3>Harry Kane • Elite Card</h3>
+          <p class="price">$1990.00</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </article>
+
+        <article class="card">
+          <img src="images/son.jpeg" alt="Son Heung-Min Captain Edition Football Card">
+          <h3>Son Heung-Min • Captain Edition</h3>
+          <p class="price">$2700.00</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </article>
+
+        <article class="card">
+          <img src="images/yamal.jpg" alt="Lamine Yamal Rising Star Rookie Football Card">
+          <h3>Lamine Yamal • Rising Star Rookie</h3>
+          <p class="price">$1550.00</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </article>
+
+        <article class="card">
+          <img src="images/bellingham.jpg" alt="Jude Bellingham Limited Edition Football Card">
+          <h3>Jude Bellingham • Limited Edition</h3>
+          <p class="price">$1800.00</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </article>
+
+        <article class="card">
+          <img src="images/vini.jpeg" alt="Vinicius Jr Champions Gold Football Card">
+          <h3>Vinícius Jr • Champions Gold</h3>
+          <p class="price">$4500.00</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </article>
+
+        <article class="card">
+          <img src="images/pedri.jpg" alt="Pedri Future Maestro Football Card">
+          <h3>Pedri • Future Maestro</h3>
+          <p class="price">$2300.00</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </article>
+
+        <article class="card">
+          <img src="images/salah.jpeg" alt="Mohamed Salah Premier League Icon Football Card">
+          <h3>Mohamed Salah • Premier League Icon</h3>
+          <p class="price">$4000.00</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </article>
+
+        <article class="card">
+          <img src="images/saka.jpg" alt="Bukayo Saka Young Talent Football Card">
+          <h3>Bukayo Saka • Young Talent</h3>
+          <p class="price">$1900.00</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </article>
+
+        <article class="card">
+          <img src="images/griezmann.jpg" alt="Antoine Griezmann Rare Blue Football Card">
+          <h3>Antoine Griezmann • Rare Blue</h3>
+          <p class="price">$3700.00</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </article>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p>© 2025 EliteFootyCards.</p>
+</footer>
+
+<script>
+// Cart functionality
+document.addEventListener('DOMContentLoaded', function() {
+    // Get all "Add to Cart" buttons
+    const addToCartButtons = document.querySelectorAll('.card button');
+    
+    addToCartButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Get product details from the card
+            const card = this.closest('.card');
+            const productName = card.querySelector('h3').textContent;
+            const priceText = card.querySelector('.price').textContent;
+            const price = parseFloat(priceText.replace('$', '').replace(',', ''));
+            
+            // Add to cart
+            addToCart(productName, price);
+            
+            // Show confirmation
+            alert(`${productName} added to cart!`);
+        });
+    });
+    
+    function addToCart(name, price) {
+        // Get existing cart from localStorage or create empty array
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        
+        // Check if item already exists in cart
+        const existingItem = cart.find(item => item.name === name);
+        
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            // Add new item to cart
+            cart.push({
+                name: name,
+                price: price,
+                quantity: 1
+            });
+        }
+        
+        // Save back to localStorage
+        localStorage.setItem('cart', JSON.stringify(cart));
+        
+        // Update cart count in navigation 
+        updateCartCount();
+    }
+    
+    function updateCartCount() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+        
+        // Update cart count display 
+        const cartCount = document.getElementById('cart-count');
+        if (cartCount) {
+            cartCount.textContent = `(${totalItems})`;
+        }
+    }
+    
+    // Initialize cart count on page load
+    updateCartCount();
+});
+</script>
+</body>
+</html>

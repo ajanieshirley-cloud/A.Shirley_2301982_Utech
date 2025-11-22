@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Checkout — EliteFootyCards</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header>
+  <nav aria-label="Main navigation">
+    <h2>EliteFootyCards</h2>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="cart.html">Cart</a>
+    </div>
+  </nav>
+</header>
+
+<main class="container">
+  <h1>Checkout</h1>
+
+  <div style="display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap;">
+    <div style="flex:1; min-width:320px;">
+      <div class="form-container">
+        <h2>Shipping Details</h2>
+        <form action="invoice.html" method="GET" id="checkout-form">
+          <label for="fullname">Full Name</label>
+          <input id="fullname" name="fullname" type="text" required aria-required="true">
+
+          <label for="address">Shipping Address</label>
+          <input id="address" name="address" type="text" required aria-required="true">
+
+          <label for="city">City / Region</label>
+          <input id="city" name="city" type="text" required aria-required="true">
+
+          <label for="postal">Postal Code</label>
+          <input id="postal" name="postal" type="text" required aria-required="true">
+
+          <label for="payment">Payment Method</label>
+          <select id="payment" name="payment" required aria-required="true">
+            <option value="">Select Payment</option>
+            <option value="credit">Credit Card</option>
+            <option value="debit">Debit Card</option>
+            <option value="paypal">PayPal</option>
+          </select>
+
+          <div style="display:flex; gap:10px; margin-top:20px;">
+            <button type="button" onclick="window.location.href='cart.html'" style="background:#6b7280; color:white; padding:12px 16px; border-radius:8px; border:none; flex:1;">Cancel</button>
+            <button type="submit" style="background:var(--accent); color:white; padding:12px 16px; border-radius:8px; border:none; flex:1;">Confirm Order</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div style="width:360px;">
+      <div class="table-wrap">
+        <h2>Order Summary</h2>
+        <table>
+          <caption>Items in Your Order</caption>
+          <thead>
+            <tr><th scope="col">Product</th><th scope="col">Price</th><th scope="col">Qty</th><th scope="col">Subtotal</th></tr>
+          </thead>
+          <tbody id="checkout-items">
+            <!-- Cart items will be dynamically inserted here -->
+          </tbody>
+        </table>
+
+        <div class="summary" id="order-totals">
+          <!-- Totals will be dynamically calculated here -->
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>© 2025 EliteFootyCards.</p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    loadCheckoutItems();
+    
+    // Store cart data in form before submitting to invoice
+    document.getElementById('checkout-form').addEventListener('submit', function(e) {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        // Store cart data for invoice page
+        localStorage.setItem('checkoutCart', JSON.stringify(cart));
+        
+        // Clear cart after successful checkout
+        localStorage.removeItem('cart');
+    });
+    
+    function loadCheckoutItems() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const checkoutItems = document.getElementById('checkout-items');
+        const orderTotals = document.getElementById('order-totals');
+        
+        if (cart.length === 0) {
+            checkoutItems.innerHTML = '<tr><td colspan="4" style="text-align:center;">Your cart is empty</td></tr>';
+            orderTotals.innerHTML = '<strong>Total: $0.00</strong>';
+            return;
+        }
+        
+        let itemsHTML = '';
+        let subtotal = 0;
+        
+        cart.forEach(item => {
+            const itemSubtotal = item.price * item.quantity;
+            subtotal += itemSubtotal;
+            
+            itemsHTML += `
+                <tr>
+                    <td>${item.name}</td>
+                    <td>$${item.price.toFixed(2)}</td>
+                    <td>${item.quantity}</td>
+                    <td>$${itemSubtotal.toFixed(2)}</td>
+                </tr>
+            `;
+        });
+        
+        const shipping = 2000; // Fixed shipping cost
+        const taxRate = 0.15; // 15% tax
+        const tax = subtotal * taxRate;
+        const total = subtotal + shipping + tax;
+        
+        checkoutItems.innerHTML = itemsHTML;
+        orderTotals.innerHTML = `
+            Subtotal: $${subtotal.toFixed(2)}<br>
+            Shipping: $${shipping.toFixed(2)}<br>
+            Tax (15%): $${tax.toFixed(2)}<br>
+            <strong>Total: $${total.toFixed(2)}</strong>
+        `;
+    }
+});
+</script>
+</body>
+</html>

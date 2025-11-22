@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Invoice — EliteFootyCards</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header>
+  <nav aria-label="Main navigation">
+    <h2>EliteFootyCards</h2>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="about.html">About</a>
+    </div>
+  </nav>
+</header>
+
+<main class="container">
+  <h1>Invoice</h1>
+
+  <div class="table-wrap" style="margin-bottom:18px;">
+    <p><strong>Invoice #: </strong><span id="invoice-number">INV-20250630-001</span></p>
+    <p><strong>Date:</strong> <span id="invoice-date"></span></p>
+
+    <table>
+      <caption>Order Details</caption>
+      <thead>
+        <tr><th scope="col">Product</th><th scope="col">Price</th><th scope="col">Qty</th><th scope="col">Subtotal</th></tr>
+      </thead>
+      <tbody id="invoice-items">
+        <!-- Items will be dynamically inserted here -->
+      </tbody>
+    </table>
+
+    <div class="summary" style="margin-top:12px;" id="invoice-totals">
+      <!-- Totals will be dynamically calculated here -->
+    </div>
+  </div>
+  
+  <div style="text-align:center; margin-top:20px;">
+    <button onclick="window.print()" style="background:var(--accent); color:white; padding:10px 20px; border-radius:8px; border:none;">Print Invoice</button>
+    <button onclick="window.location.href='index.html'" style="background:#6b7280; color:white; padding:10px 20px; border-radius:8px; border:none; margin-left:10px;">Continue Shopping</button>
+  </div>
+</main>
+
+<footer>
+  <p>Thank you for shopping with EliteFootyCards!</p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Set current date
+    document.getElementById('invoice-date').textContent = new Date().toISOString().split('T')[0];
+    
+    // Generate random invoice number
+    document.getElementById('invoice-number').textContent = 'INV-' + 
+        Math.random().toString(36).substr(2, 9).toUpperCase();
+    
+    // Load invoice items from checkout data
+    const checkoutCart = JSON.parse(localStorage.getItem('checkoutCart')) || [];
+    const invoiceItems = document.getElementById('invoice-items');
+    const invoiceTotals = document.getElementById('invoice-totals');
+    
+    if (checkoutCart.length === 0) {
+        invoiceItems.innerHTML = '<tr><td colspan="4" style="text-align:center;">No items found</td></tr>';
+        invoiceTotals.innerHTML = '<strong>Grand Total: $0.00</strong>';
+        return;
+    }
+    
+    let itemsHTML = '';
+    let subtotal = 0;
+    
+    checkoutCart.forEach(item => {
+        const itemSubtotal = item.price * item.quantity;
+        subtotal += itemSubtotal;
+        
+        itemsHTML += `
+            <tr>
+                <td>${item.name}</td>
+                <td>$${item.price.toFixed(2)}</td>
+                <td>${item.quantity}</td>
+                <td>$${itemSubtotal.toFixed(2)}</td>
+            </tr>
+        `;
+    });
+    
+    const taxTotal = subtotal * 0.15;
+    const grandTotal = subtotal + taxTotal;
+    
+    invoiceItems.innerHTML = itemsHTML;
+    invoiceTotals.innerHTML = `
+        Subtotal: $${subtotal.toFixed(2)}<br>
+        Tax (15%): $${taxTotal.toFixed(2)}<br>
+        <strong>Grand Total: $${grandTotal.toFixed(2)}</strong>
+    `;
+    
+    // Clear checkout data after displaying invoice
+    localStorage.removeItem('checkoutCart');
+});
+</script>
+</body>
+</html>
